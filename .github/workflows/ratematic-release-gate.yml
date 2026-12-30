@@ -1,0 +1,110 @@
+name: Ratematic Release Gate
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer, phpunit
+          coverage: none
+
+      - name: Verify the commercial licensing subsystem is absent
+        run: bash scripts/remove-licensing-check.sh
+
+      - name: Run automation contract tests
+        run: python3 -m unittest discover -s tests/automation -v
+
+      - name: PHP syntax lint
+        run: find formula-price-sync -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run PHPUnit when configured
+        shell: bash
+        run: |
+          if [[ -f phpunit.xml || -f phpunit.xml.dist ]]; then
+            phpunit
+          else
+            echo "No PHPUnit configuration is present; no PHPUnit suite is defined yet."
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+
+      - name: Install Playwright dependencies
+        run: npm ci --no-audit --no-fund
+        working-directory: tests/e2e
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: tests/e2e
+
+      - name: Start WordPress Playground and run E2E tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes @wp-playground/cli@latest server \
+            --php=8.4 \
+            --wp=6.8 \
+            --blueprint=blueprint.json \
+            --blueprint-may-read-adjacent-files \
+            --auto-mount=formula-price-sync \
+            --port=9400 \
+            > /tmp/wp-playground.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in $(seq 1 900); do
+            if curl --fail --silent http://127.0.0.1:9400/ >/dev/null; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat /tmp/wp-playground.log
+              exit 1
+            fi
+            sleep 1
+          done
+
+          if [[ "$ready" -ne 1 ]]; then
+            cat /tmp/wp-playground.log
+            echo "WordPress Playground did not become ready within 900 seconds."
+            exit 1
+          fi
+
+          cd tests/e2e
+          npx playwright test
+
+      - name: Build clean release ZIP
+        run: bash scripts/build-release-zip.sh
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: formula-price-sync-release
+          path: dist/formula-price-sync-*.zip
+          if-no-files-found: error
+          retention-days: 14

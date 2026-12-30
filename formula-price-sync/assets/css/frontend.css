@@ -1,0 +1,241 @@
+.fps-rate-table {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	direction: rtl;
+	box-sizing: border-box;
+	padding: 16px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #ffffff;
+	color: #111827;
+}
+
+.fps-rate-table__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	padding: 10px 0;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.fps-rate-table__row:last-of-type {
+	border-bottom: 0;
+}
+
+.fps-rate-table__name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fps-rate-table__value {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.fps-rate-table__change {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.fps-rate-table__meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 16px;
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+.fps-rate-table__empty,
+.fps-rate-table--empty {
+	padding: 12px;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+}
+
+.fps-rate-table--dark {
+	border-color: #374151;
+	background: #111827;
+	color: #f9fafb;
+}
+
+.fps-rate-table--dark .fps-rate-table__row {
+	border-color: #374151;
+}
+
+.fps-rate-table--dark.fps-rate-table--empty,
+.fps-rate-table--dark .fps-rate-table__empty {
+	border-color: #374151;
+}
+
+@media (max-width: 480px) {
+	.fps-rate-table {
+		padding: 12px;
+		gap: 8px;
+	}
+
+	.fps-rate-table__row {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 8px;
+	}
+
+	.fps-rate-table__change {
+		grid-column: 1 / -1;
+		justify-self: start;
+	}
+
+	.fps-rate-table__meta {
+		flex-direction: column;
+	}
+}
+
+.fps-calculator {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 18px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #ffffff;
+	color: #111827;
+	direction: rtl;
+}
+
+.fps-calculator__rate,
+.fps-calculator__line,
+.fps-calculator__total {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.fps-calculator__rate {
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.fps-calculator__rate strong,
+.fps-calculator__line dd,
+.fps-calculator__total strong {
+	font-variant-numeric: tabular-nums;
+	text-align: left;
+}
+
+.fps-calculator__breakdown {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+}
+
+.fps-calculator__line dt,
+.fps-calculator__line dd {
+	margin: 0;
+}
+
+.fps-calculator__total {
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+	font-weight: 700;
+}
+
+.fps-calculator--empty {
+	display: block;
+}
+
+@media (max-width: 480px) {
+	.fps-calculator {
+		padding: 12px;
+		gap: 10px;
+	}
+
+	.fps-calculator__rate,
+	.fps-calculator__line,
+	.fps-calculator__total {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 4px;
+	}
+}
+
+.fps-price-breakdown {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	background: #ffffff;
+	color: #111827;
+	direction: rtl;
+}
+
+.fps-price-breakdown__rate,
+.fps-price-breakdown__row,
+.fps-price-breakdown__final {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.fps-price-breakdown__rate {
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.fps-price-breakdown__items {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+}
+
+.fps-price-breakdown__row dt,
+.fps-price-breakdown__row dd {
+	margin: 0;
+}
+
+.fps-price-breakdown__row dd,
+.fps-price-breakdown__rate strong,
+.fps-price-breakdown__final strong {
+	font-variant-numeric: tabular-nums;
+	text-align: left;
+}
+
+.fps-price-breakdown__updated {
+	margin: 0;
+	font-size: 0.875em;
+	opacity: 0.75;
+}
+
+.fps-price-breakdown__final {
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+	font-weight: 700;
+}
+
+.fps-price-breakdown--empty {
+	display: block;
+}
+
+@media (max-width: 480px) {
+	.fps-price-breakdown {
+		padding: 12px;
+	}
+
+	.fps-price-breakdown__rate,
+	.fps-price-breakdown__row,
+	.fps-price-breakdown__final {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 4px;
+	}
+}

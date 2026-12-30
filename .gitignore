@@ -1,0 +1,21 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Node.js / E2E dependencies
+node_modules/
+tests/e2e/node_modules/
+
+# Generated release artifacts and test reports
+dist/
+playwright-report/
+test-results/
+
+# Operating system files
+.DS_Store
+
+# Python test cache
+__pycache__/
+*.py[cod]
