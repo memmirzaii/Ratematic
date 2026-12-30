@@ -21,9 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class System_Health_Page
  *
- * Displays a system health dashboard with operational status,
- * sync info, Circuit Breaker state, cron token, provider
- * connectivity, recent errors and environment versions.
+ * Displays sync info, Circuit Breaker state, cron token, provider
+ * connectivity, recent errors, queue state and environment versions.
  */
 class System_Health_Page {
 
@@ -147,11 +146,11 @@ class System_Health_Page {
 		$data = self::gather_data();
 
 		ob_start();
-		?>
-		<div class="fps-grid fps-health-grid">
-			<?php self::render_sync_card( $data['sync'] ); ?>
-			<?php self::render_circuit_breaker_card( $data['circuit_breaker'] ); ?>
-			<?php self::render_cron_card( $data['cron'] ); ?>
+			?>
+			<div class="fps-grid fps-health-grid">
+				<?php self::render_sync_card( $data['sync'] ); ?>
+				<?php self::render_circuit_breaker_card( $data['circuit_breaker'] ); ?>
+				<?php self::render_cron_card( $data['cron'] ); ?>
 			<?php self::render_providers_card( $data['providers'] ); ?>
 			<?php self::render_errors_card( $data['errors'] ); ?>
 			<?php self::render_environment_card( $data['environment'] ); ?>

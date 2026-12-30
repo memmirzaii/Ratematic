@@ -1033,7 +1033,6 @@ class Action_Scheduler_Handler {
 			return;
 		}
 
-
 		$lock_owner = self::acquire_chunk_lock( $run_id, $chunk_index );
 		if ( '' === $lock_owner ) {
 			return;

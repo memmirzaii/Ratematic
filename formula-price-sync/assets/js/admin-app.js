@@ -470,6 +470,6 @@
 			$mode.hide();
 		}
 	}
-		$(document).on('change', '#_fps_source_type', toggleCurrencyTaxMode);
-		$(function () { toggleCurrencyTaxMode(); });
-	})(jQuery);
+	$(document).on('change', '#_fps_source_type', toggleCurrencyTaxMode);
+	$(function () { toggleCurrencyTaxMode(); });
+})(jQuery);

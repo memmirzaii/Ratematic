@@ -169,7 +169,6 @@ class Settings_API {
 			array()
 		);
 
-		// Logging section.
 		add_settings_section(
 			'fps_section_logging',
 			esc_html__( 'لاگ‌گیری و دیباگ', 'formula-price-sync' ),
