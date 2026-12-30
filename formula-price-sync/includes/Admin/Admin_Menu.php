@@ -111,7 +111,7 @@ class Admin_Menu {
 	}
 
 	/**
-	 * Handle classic manual sync form posts.
+	 * Handle legacy manual sync form posts.
 	 *
 	 * @return void
 	 */
@@ -137,8 +137,6 @@ class Admin_Menu {
 				);
 			}
 		}
-
-
 	}
 
 	/**

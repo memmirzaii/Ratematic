@@ -10,46 +10,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: formula-price-sync\n"
 
-
 msgid "نرخ‌ماتیک"
 msgstr ""
-
 
 msgid "فعال‌سازی قیمت‌گذاری خودکار"
 msgstr ""
 
-
 msgid "منبع محاسبه"
 msgstr ""
-
 
 msgid "وزن (گرم) / قیمت پایه ارزی"
 msgstr ""
 
-
 msgid "درصد اجرت ساخت"
 msgstr ""
-
 
 msgid "درصد سود فروشنده"
 msgstr ""
 
-
 msgid "درصد مالیات (پیش‌فرض ۹٪)"
 msgstr ""
-
 
 msgid "قانون رند کردن"
 msgstr ""
 
-
 msgid "به‌روزرسانی فوری همه قیمت‌ها"
 msgstr ""
 
-
 msgid "نرخ‌های زنده"
 msgstr ""
-
 
 msgid "تاریخچه تغییرات قیمت"
 msgstr ""

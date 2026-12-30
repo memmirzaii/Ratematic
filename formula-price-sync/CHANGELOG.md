@@ -6,7 +6,6 @@
 - Added the Elementor gold calculator, reusing the canonical pricing engine and existing snapshot data.
 - Added the product price breakdown shortcode with sensitive wage, profit, tax, and fixed-fee details hidden by default.
 - Added responsive RTL frontend styles and safe fallback output for missing or invalid snapshots.
-- Removed commercial license activation, validation, and runtime gating from this free release.
 
 ---
 
@@ -38,6 +37,7 @@
 
 ## R04/R06
 
+- Work blocked by transient queue contention is persisted as deferred instead of being silently dropped.
 - Retry scheduling uses bounded exponential backoff.
 - Lock renewal uses compare-and-swap semantics to prevent stale-owner overwrite.
 

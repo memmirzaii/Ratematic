@@ -77,13 +77,9 @@ add_action(
 );
 
 /*
- * Bootstrap on plugins_loaded (priority 20) so WooCommerce is already
- * registered when we probe for it below.
- *
- * Initialization order matters:
- *   1. Infrastructure hooks
- *   2. Admin UI + core services
- *   3. Business-logic features
+ * Bootstrap after plugins_loaded so WooCommerce is already registered when
+ * we probe for it. Queue workers, administration, cron and widgets all remain
+ * available without a marketplace activation service.
  */
 add_action( 'plugins_loaded', 'fps_init', 20 );
 
@@ -101,15 +97,12 @@ function fps_init() {
 		return;
 	}
 
-	// --- 1. Infrastructure --------------------------------------------------
-	// Register queue infrastructure before scheduled actions are processed.
+	// Keep worker callbacks registered so scheduled jobs always have handlers.
 	\FormulaPriceSync\Core\DB_Installer::init_hooks();
 	\FormulaPriceSync\Core\DB_Installer::maybe_upgrade();
 	\FormulaPriceSync\Admin\Metaboxes::init();
 	\FormulaPriceSync\Queue\Action_Scheduler_Handler::init();
 
-	// --- 2. Admin UI + core services ---------------------------------------
-	// Register admin screens and diagnostics.
 	\FormulaPriceSync\Admin\Admin_Menu::init();
 	\FormulaPriceSync\Admin\System_Health_Page::init();
 	\FormulaPriceSync\Admin\Settings_API::init();
@@ -121,8 +114,6 @@ function fps_init() {
 	\FormulaPriceSync\Core\Cron_Manager::init();
 	\FormulaPriceSync\Core\Cron_Manager::register_option();
 	\FormulaPriceSync\Integrations\Notifier::init();
-
-	// Register the frontend widgets.
 	\FormulaPriceSync\Widgets\Elementor_Rate_Table::init();
 	\FormulaPriceSync\Widgets\Product_Price_Breakdown::init();
 

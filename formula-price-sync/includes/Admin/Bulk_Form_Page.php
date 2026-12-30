@@ -7,7 +7,6 @@
 
 namespace FormulaPriceSync\Admin;
 
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -33,6 +32,7 @@ class Bulk_Form_Page {
 		?>
 		<div class="wrap fps-admin-wrap">
 			<h1><?php esc_html_e( 'همگام‌سازی دسته‌ای قیمت‌ها', 'formula-price-sync' ); ?></h1>
+
 
 			<div class="fps-card" style="max-width:640px;margin-top:16px;">
 				<p><?php esc_html_e( 'این عملیات نرخ‌های زنده را دریافت کرده و قیمت تمام محصولات/ورییشن‌های دارای «قیمت‌گذاری خودکار» را در پس‌زمینه (چانک‌های ۵۰تایی) به‌روزرسانی می‌کند.', 'formula-price-sync' ); ?></p>

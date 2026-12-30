@@ -35,15 +35,12 @@ $options = array(
 	'fps_manual_rates',
 	'fps_last_accepted_rates',
 	'fps_navasan_api_key',
-	'fps_options',
-	'fps_rastchin_status',
 	'fps_cron_token',
 	'fps_cron_last_run',
 	'fps_cron_running',
 	'fps_queue_active_run',
 	'fps_lock_meta_migrated',
 	'fps_lock_meta_migration_state',
-	'fps_trial_until',
 	'fps_sms_provider',
 	'fps_sms_api_key',
 	'fps_sms_line_number',
@@ -64,7 +61,9 @@ $fps_option_names = $wpdb->get_col(
 	)
 );
 foreach ( (array) $fps_option_names as $option_name ) {
-	delete_option( $option_name );
+	if ( 'fps_options' !== $option_name ) {
+		delete_option( $option_name );
+	}
 }
 
 // Delete all fps transients.

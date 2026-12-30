@@ -194,7 +194,7 @@ final class Rate_Table_Widget extends Widget_Base {
 	/**
 	 * Render rates from the most recent queue-run snapshot.
 	 *
-	 * No provider is called from this method; it renders the latest saved snapshot.
+	 * No provider is called from this method; it reads only the persisted snapshot.
 	 *
 	 * @return void
 	 */
